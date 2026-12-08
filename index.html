@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <title>Путь к ядру</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="/sdk.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#3e261c" d="M4 3h12v2h4v3h2v7h-3v-4h-3V8h-3v3h-2v3H9v3H7v3H5v2H2v-5h2v-3h2v-3h2V8H4z"/><path fill="#fff0ad" d="M4 3h12v2h4v3h2v4h-2V9h-3V7h-4V6H4z"/><path fill="#b36c39" d="M10 10h3v2h-2v3H9v3H7v2H5v2H2v-3h2v-3h2v-3h2v-3z"/><path fill="#fcd481" d="M8 11h2v2H8zm-4 5h2v2H4z"/></svg></span>
+        <div><h1 id="title">Путь к ядру</h1><p id="subtitle" class="eyebrow">Подземная экспедиция</p></div>
+      </div>
+      <div class="header-controls">
+        <div class="wallet">
+          <div class="balance coin"><span class="currency-icon" aria-hidden="true"></span><span class="sr-only" data-ru="Монеты:" data-en="Coins:">Монеты:</span><span id="money">0</span></div>
+          <div class="balance crystal"><span class="currency-icon" aria-hidden="true"></span><span class="sr-only" data-ru="Осколки:" data-en="Shards:">Осколки:</span><span id="shards">0</span></div>
+        </div>
+        <button id="settings" type="button" class="secondary" aria-label="Настройки">⚙</button>
+      </div>
+    </header>
+
+    <nav id="surfaceNav" class="surface-nav" aria-label="На поверхности" data-aria-ru="На поверхности" data-aria-en="On the surface">
+      <button id="entranceNav" type="button" aria-controls="entranceScreen" aria-pressed="true" data-ru="Вход" data-en="Entrance">Вход</button>
+      <button id="workshopNav" type="button" aria-controls="workshopScreen" data-ru="Мастерская" data-en="Workshop">Мастерская</button>
+      <button id="descentNav" type="button" aria-controls="descentReadyScreen" data-ru="Спуск" data-en="Descent">Спуск</button>
+    </nav>
+    <main class="dashboard">
+      <section id="mineScreen" class="mine" aria-labelledby="mineTitle" hidden>
+        <div id="hud">
+          <div class="mine-heading">
+            <div class="mine-location">
+              <span class="shaft-mark" aria-hidden="true"></span>
+              <div><h2 id="mineTitle"></h2><p id="depth"></p></div>
+            </div>
+            <button id="pause" type="button" class="secondary" data-ru="Пауза" data-en="Pause">Пауза</button>
+          </div>
+          <div class="hud-stats">
+            <div class="stat stat-hp">
+              <span id="hpLabel" class="stat-label" data-ru="Прочность" data-en="Durability">Прочность</span>
+              <span id="hp" class="stat-value"></span>
+              <progress id="hpBar" aria-labelledby="hpLabel" value="1" max="1"></progress>
+            </div>
+            <div class="stat stat-gold"><span class="stat-label" data-ru="Добыча" data-en="Haul">Добыча</span><span id="earnings" class="stat-value"></span></div>
+            <div class="stat stat-combo"><span class="stat-label" data-ru="Комбо" data-en="Combo">Комбо</span><span id="combo" class="stat-value"></span></div>
+          </div>
+        </div>
+        <div id="scene"><span id="canvasLabel" class="sr-only" data-ru="Игровое поле" data-en="Game field">Игровое поле</span><canvas id="canvas" tabindex="0" aria-labelledby="canvasLabel"></canvas></div>
+        <div class="mine-footer">
+          <div class="mine-controls">
+            <div class="move-controls">
+              <button id="moveLeft" type="button" class="move secondary"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M6 3h3v3H6zm-3 3h3v6H3zm3 6h3v3H6zm0-4h9v2H6z"/></svg><span class="sr-only" data-ru="Влево" data-en="Move left">Влево</span></button>
+              <button id="moveRight" type="button" class="move secondary"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M9 3h3v3H9zm3 3h3v6h-3zm-3 6h3v3H9zm-6-4h9v2H3z"/></svg><span class="sr-only" data-ru="Вправо" data-en="Move right">Вправо</span></button>
+            </div>
+            <button id="ability" type="button" class="secondary" hidden></button>
+          </div>
+          <p id="hint" class="muted"></p>
+        </div>
+      </section>
+
+      <section id="entranceScreen" class="entrance" aria-labelledby="foremanTitle">
+        <div class="foreman">
+          <img class="foreman-portrait" src="./foreman.svg" alt="" width="120" height="120">
+          <div class="foreman-copy">
+            <h2 id="foremanTitle" data-ru="Мастер Гранит" data-en="Foreman Granite">Мастер Гранит</h2>
+            <p id="foremanLine" aria-live="polite"></p>
+            <button id="foremanTalk" type="button" data-ru="Поговорить" data-en="Talk">Поговорить</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="workshopScreen" class="workshop" aria-labelledby="workshopTitle" hidden>
+        <div class="bench">
+          <div class="bench-header">
+            <span class="bench-mark" aria-hidden="true"></span><h2 id="workshopTitle" data-ru="Мастерская" data-en="Workshop">Мастерская</h2>
+            <button id="permanentGold" type="button" class="secondary" hidden></button>
+          </div>
+          <div id="panel"></div>
+        </div>
+      </section>
+
+      <section id="descentReadyScreen" class="descent-ready" aria-labelledby="descentTitle" hidden>
+        <h2 id="descentTitle" class="descent-title" data-ru="Следующий спуск" data-en="Next descent">Следующий спуск</h2>
+        <figure class="hero-preview">
+          <div class="preview-frame"><canvas id="preview" aria-hidden="true"></canvas></div>
+          <figcaption class="preview-caption"><span data-ru="Вид на шахту" data-en="Shaft preview">Вид на шахту</span><span class="preview-lights" aria-hidden="true"></span></figcaption>
+        </figure>
+      </section>
+
+      <div id="launchBar" class="launch-bar">
+        <div class="zone-readout"><span class="shaft-mark" aria-hidden="true"></span><strong id="workshopZone"></strong></div>
+        <button id="launch" type="button" class="primary">↓ Спуск</button>
+      </div>
+    </main>
+  </div>
+  <dialog id="dialog"><div id="dialogBody"></div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="288" height="288" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">
+  <title id="title">The foreman</title>
+  <desc id="desc">A smiling, gray-bearded miner in a brass hard hat and blue work clothes, lit by his headlamp in a dark cave.</desc>
+  <style>
+    .idle { animation: breathe 5s steps(1, end) infinite; }
+    .eyes { animation: blink 6.4s steps(1, end) infinite; }
+    .lids { opacity: 0; animation: shut 6.4s steps(1, end) infinite; }
+    .lamp { animation: glow 3.8s ease-in-out infinite alternate; }
+    @keyframes breathe { 0%, 76%, 100% { transform: translateY(0); } 38% { transform: translateY(-1px); } }
+    @keyframes blink { 0%, 39%, 42%, 100% { opacity: 1; } 40% { opacity: 0; } }
+    @keyframes shut { 0%, 39%, 42%, 100% { opacity: 0; } 40% { opacity: 1; } }
+    @keyframes glow { from { opacity: .63; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .idle, .eyes, .lids, .lamp { animation: none; } }
+  </style>
+  <path fill="#151218" d="M0 0h96v96H0z"/>
+  <path fill="#201920" d="M17 0h64v8h8v13h7v53H0V36h7V20h10z"/>
+  <path fill="#2a1e23" d="M25 14h10V8h30v5h12v10h8v15h5v38H9V43h6V29h10z"/>
+  <path fill="#382525" d="M31 19h12v-5h19v6h12v13h8v20h4v21H14V49h8V34h9z"/>
+  <path fill="#19151b" d="M0 0h22v7h-5v7h-5v9H8v12H4v10h5v13h5v14H8v11H0zm76 0h20v82H86v-9h-5v-8h8V48h3V29h-6V17h-5V8h-5z"/>
+  <path fill="#493029" d="M18 45h7v2h-4v4h-3zm56 7h8v3h-5v4h-3zM6 69h7v3H9v4H6zm77 8h7v3h-4v4h-3z"/>
+  <path fill="#a3603b" opacity=".55" d="M23 27h1v1h-1zm55 9h1v1h-1zM15 57h1v1h-1zm68 6h1v1h-1zM68 13h1v1h-1z"/>
+  <g class="idle">
+    <path fill="#16131a" d="M11 96V85h3v-6h5v-5h8v-4h11V58h20v12h11v4h8v5h5v6h3v11z"/>
+    <path fill="#263942" d="M14 96V86h3v-6h5v-4h10v-4h8v-5h16v5h8v4h10v4h5v6h3v10z"/>
+    <path fill="#39535a" d="M17 86h5v-6h10v-4h10v6h-8v4h-9v10h-8zm42-10h8v3h7v4h5v7h-7v-4h-8v-3h-5z"/>
+    <path fill="#4d6a6b" d="M23 79h10v2h-6v2h-4zm43 0h7v2h-7z"/>
+    <path fill="#182832" d="M22 90h3v6h-3zm50-2h3v8h-3z"/>
+    <path fill="#513331" d="M30 74h7v17h22V74h7v22H30z"/>
+    <path fill="#a36644" d="M31 74h5v21h-5zm29 0h5v21h-5z"/>
+    <path fill="#784a36" d="M34 75h2v18h-2zm29 0h2v18h-2z"/>
+    <path fill="#493539" d="M36 87h24v9H36z"/>
+    <path fill="#664745" d="M39 88h18v2H39zm2 5h14v3H41z"/>
+    <path fill="#e2ac63" d="M31 88h5v4h-5zm29 0h5v4h-5z"/>
+    <path fill="#774839" d="M32 89h3v2h-3zm29 0h3v2h-3z"/>
+    <path fill="#a74f39" d="M37 69h22v9h-4v5h-5v3h-5v-4h-4v-4h-4z"/>
+    <path fill="#dd7850" d="M36 72h24v4h-5v3H42v-3h-6zM46 81h4v3h-4z"/>
+    <path fill="#21171c" d="M25 35h46v10h4v12h-5v10h-4v6h-6v5H36v-4h-6v-6h-4V57h-5V45h4z"/>
+    <path fill="#a7654b" d="M29 36h38v10h5v9h-5v12h-5v6H34v-6h-5V55h-5v-9h5z"/>
+    <path fill="#de9b69" d="M30 37h33v7h3v12h-4v8h-7v5H38v-4h-6V54h-3V43h1z"/>
+    <path fill="#f2bd84" d="M33 39h27v4h3v5h-8v-2H43v2H32v-5h1zm11 8h7v4h3v4h-3v2h-8v-4h1z"/>
+    <path fill="#efad78" d="M25 47h4v3h-2v3h-2zm42 0h4v4h-2v2h-2z"/>
+    <path fill="#bb6c54" d="M31 51h8v4h-6v-2h-2zm28 0h6v2h-2v2h-6v-2h2zm-15 5h7v2h-7z"/>
+    <path fill="#6b5b59" d="M28 42h5v11h3v4h7v2h10v-2h7v-4h3V42h5v17h-2v8h-4v5h-5v4H39v-3h-5v-5h-4v-7h-2z"/>
+    <path fill="#a69b90" d="M30 50h3v6h3v3h6v-2h12v2h6v-3h3v-6h3v11h-3v6h-5v4h-5v3H42v-3h-5v-4h-4v-6h-3z"/>
+    <path fill="#e0d1b6" d="M32 55h3v4h4v-2h5v1h7v-1h5v2h5v-4h3v7h-4v3h-5v-3h-4v-1h-7v1h-4v3h-5v-3h-3zm7 11h5v2h9v-2h5v3h-5v2h-9v-1h-5z"/>
+    <path fill="#4c3030" d="M39 61h5v2h8v-1h4v3h-4v2h-9v-2h-4z"/>
+    <path fill="#fff0cf" d="M44 63h8v2h-8z"/>
+    <path fill="#78655e" d="M33 44h3v-1h6v2h-7v1h-2zm20-1h6v1h3v2h-3v-1h-6z"/>
+    <path class="eyes" fill="#35252b" d="M35 48h2v-1h4v4h-4v-2h-2zm20-1h4v1h2v1h-2v2h-4z"/>
+    <path class="lids" fill="#623c37" d="M35 49h2v1h5v1h-5v-1h-2zm20 1h5v-1h2v1h-2v1h-5z"/>
+    <path fill="#26191e" d="M20 33h5v-9h3v-6h6v-5h8v-3h13v3h8v5h6v6h3v9h5v7h-5v3H24v-3h-4z"/>
+    <path fill="#a06336" d="M27 32v-8h4v-5h6v-4h7v-3h9v3h8v4h6v5h3v8z"/>
+    <path fill="#d59448" d="M29 31v-6h4v-5h7v-4h6v-2h5v2h7v4h6v5h3v6z"/>
+    <path fill="#f0b660" d="M33 25h5v-5h6v-3h9v3h-7v4h-5v4h-8zm24-4h5v4h-5z"/>
+    <path fill="#805036" d="M43 22h3v9h-3zm10 0h3v9h-3z"/>
+    <path fill="#76452f" d="M22 34h6v-3h42v3h5v5h-5v2H26v-2h-4z"/>
+    <path fill="#e4a654" d="M22 34h8v-2h38v2h7v3H22z"/>
+    <path fill="#ffcb76" d="M26 34h12v2H26zm33 0h11v2H59z"/>
+    <path fill="#372830" d="M42 25h3v-3h8v3h3v10h-3v3h-8v-3h-3z"/>
+    <path fill="#b97842" d="M44 26h3v-2h5v2h2v8h-2v2h-6v-2h-2z"/>
+    <g class="lamp">
+      <path fill="#ffc06a" opacity=".17" d="M46 20h6v2h4v3h3v10h-3v4h-4v2h-7v-2h-4v-4h-3V25h3v-3h5z"/>
+      <path fill="#ffcb6e" d="M47 25h5v2h1v6h-2v2h-5v-2h-1v-6h2z"/>
+      <path fill="#fff4bc" d="M47 27h4v1h1v4h-2v1h-3z"/>
+      <path fill="#fffdec" d="M47 27h3v2h-3z"/>
+    </g>
+  </g>
+</svg>
